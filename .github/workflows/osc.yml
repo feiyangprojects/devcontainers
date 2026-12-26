@@ -42,3 +42,12 @@ jobs:
         if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
         run: |
           docker image push --all-tags "$CONTAINER_REGISTRY_NAMESPACE/$CONTAINER_REGISTRY_USERNAME/devcontainer-osc"
+  cleanup:
+    runs-on: ubuntu-latest
+    needs: ["build"]
+    steps:
+      - uses: dataaxiom/ghcr-cleanup-action@v1
+        with:
+          token: ${{ secrets.CONTAINER_REGISTRY_TOKEN }}
+          owner: ${{ secrets.CONTAINER_REGISTRY_USERNAME }}
+          package: devcontainer-osc
