@@ -18,15 +18,15 @@ jobs:
           - alias: freedesktop
             runtime: org.freedesktop.Platform
             sdk: org.freedesktop.Sdk
-            version: 25.08
+            version: 26.08
           - alias: gnome
             runtime: org.gnome.Platform
             sdk: org.gnome.Sdk
-            version: 49
+            version: 51
           - alias: kde
             runtime: org.kde.Platform
             sdk: org.kde.Sdk
-            version: 6.9
+            version: 6.12
     steps:
       - name: Checkout source code
         uses: actions/checkout@v3
